@@ -1,0 +1,22 @@
+---
+// schema.org Person, so search engines connect the site with the LinkedIn and GitHub profiles.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Daniel Travaglia',
+  url: 'https://travaz.dev/',
+  image: 'https://travaz.dev/assets/daniel-travaglia.jpg',
+  jobTitle: 'Senior Associate IT Consultant',
+  worksFor: { '@type': 'Organization', name: 'AnswerConsulting SA', url: 'https://www.answerconsulting.ch/' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Mendrisio', addressCountry: 'CH' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Università della Svizzera italiana' },
+    { '@type': 'CollegeOrUniversity', name: 'Università Bocconi' },
+  ],
+  knowsAbout: ['OpenText Content Server', 'Module Suite', 'Enterprise content management', 'AI agents', 'Retrieval-augmented generation', 'Full stack development'],
+  knowsLanguage: ['it', 'en', 'de'],
+  email: 'mailto:dani@travaz.dev',
+  sameAs: ['https://www.linkedin.com/in/danieltravaglia', 'https://github.com/Travaz'],
+};
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />

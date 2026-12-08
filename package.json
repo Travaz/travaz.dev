@@ -1,23 +1,16 @@
 {
-  "name": "press-portfolio",
-  "module": "index.ts",
+  "name": "travaz.dev",
+  "private": true,
   "type": "module",
-  "devDependencies": {
-    "@types/bun": "latest",
-    "vitepress": "^1.1.4"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
-  },
+  "engines": { "node": ">=24" },
   "scripts": {
-    "build": "vite build",
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs dist"
   },
   "dependencies": {
-    "canvas-confetti": "^1.9.3",
-    "vitepress-markdown-timeline": "^1.2.1",
-    "vitepress-sidebar": "^1.23.2"
+    "astro": "7.4.14",
+    "@astrojs/sitemap": "3.7.7"
   }
 }

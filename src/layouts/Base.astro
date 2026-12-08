@@ -1,0 +1,61 @@
+---
+// Shared page shell: head, header, footer. Apis files are served as-is from public/
+// (copied there by the design-systems release), so they are linked, not bundled.
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  /** Path of the same page in the other language, when it exists. */
+  alternate?: string;
+  /** Show the section navigation (homepage only). */
+  nav?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+const { title, description, lang = 'en', alternate, nav = false, noindex = false, ogImage = '/assets/og-image.png', ogImageAlt } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+{alternate && !noindex && (
+  <>
+    <link rel="alternate" hreflang={lang} href={canonical}>
+    <link rel="alternate" hreflang={lang === 'en' ? 'it' : 'en'} href={new URL(alternate, Astro.site)}>
+    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? Astro.url.pathname : alternate, Astro.site)}>
+  </>
+)}
+<meta property="og:url" content={canonical}>
+<meta property="og:site_name" content="Daniel Travaglia">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogUrl}>
+{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt}>}
+<meta property="og:locale" content={lang === 'it' ? 'it_CH' : 'en_GB'}>
+<meta name="twitter:card" content="summary_large_image">
+<slot name="head" />
+<link rel="icon" href="/assets/apis-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/styles/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/apis.css">
+<link rel="stylesheet" href="/styles/site.css">
+<script is:inline src="/apis-motion.js"></script>
+</head>
+<body class="ap-base">
+<SiteHeader lang={lang} alternate={alternate} nav={nav} />
+<slot />
+<SiteFooter lang={lang} showHome={!nav} />
+<script is:inline src="/site.js" defer></script>
+</body>
+</html>

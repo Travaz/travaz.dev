@@ -1,0 +1,286 @@
+---
+// The homepage, in English (/) and Italian (/it/). Strings live in src/i18n/ui.ts.
+import { getCollection } from 'astro:content';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const apps = (await getCollection('apps', ({ data }) => !data.draft)).sort((a, b) => b.data.released.valueOf() - a.data.released.valueOf());
+---
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="ap-overline ap-rise" style="--ap-i:0">{t('hero.eyebrow')}</p>
+      <h1 class="ap-display-xl hero-name" id="hero-title">
+        <span class="line"><span class="ap-rise" style="--ap-i:1">Daniel</span></span>{" "}
+        <span class="line"><span class="ap-rise" style="--ap-i:2">Travaglia</span></span>
+      </h1>
+      <p class="hero-claim ap-rise" style="--ap-i:3">{t('hero.claim')}</p>
+      <div class="hero-actions ap-rise" style="--ap-i:4">
+        <a class="ap-btn ap-btn--primary ap-btn--lg" href="mailto:dani@travaz.dev">{t('hero.cta')}</a>
+        <a class="ap-btn ap-btn--secondary ap-btn--lg" href="#projects">{t('hero.cta2')}</a>
+      </div>
+      <ul class="hero-tags hero-proof ap-rise" style="--ap-i:4" aria-label={t('proof')}>
+        <li>{t('proof.1')}</li>
+        <li>OpenText Content Server Professional</li>
+        <li>{t('proof.3')}</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <svg class="comb" id="comb" viewBox="0 0 560 600" aria-hidden="true"></svg>
+      <figure class="portrait ap-cell ap-cell-open">
+        <img src="/assets/daniel-travaglia.jpg" alt={t('hero.alt')} width="1000" height="1060" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <div class="ticker" role="region" aria-label={t('ticker')}>
+    <ul class="ticker-list">
+      <li>OpenText Content Server</li><li>Module Suite</li><li>OpenText xECM</li><li>Groovy</li><li>JavaScript</li><li>Next.js</li><li>Python</li><li>SQL</li><li>Docker</li><li>trigger.dev</li><li>Vercel AI Gateway</li><li>RAG</li><li>AI agents</li>
+    </ul>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section wrap about" aria-labelledby="about-title">
+    <div class="about-head" data-ap-reveal>
+      <h2 class="ap-title" id="about-title">{t('about.title')}</h2>
+    </div>
+    <div class="about-body" data-ap-reveal>
+      <p>{t('about.p1')}</p>
+      <p>{t('about.p2')}</p>
+    </div>
+    <dl class="facts" data-ap-reveal>
+      <div class="fact"><dt>{t('fact.1')}</dt><dd class="ap-num">3</dd></div>
+      <div class="fact"><dt>{t('fact.2')}</dt><dd class="ap-num">4</dd></div>
+      <div class="fact"><dt>{t('fact.3')}</dt><dd class="ap-num">5</dd></div>
+      <div class="fact"><dt>{t('fact.4')}</dt><dd class="ap-num">9.4<small>/10</small></dd></div>
+    </dl>
+  </section>
+
+  <!-- PATH / TIMELINE -->
+  <section class="section section--sunken" id="path" aria-labelledby="path-title">
+    <div class="wrap">
+      <div class="section-head" data-ap-reveal>
+        <h2 class="ap-title" id="path-title">{t('path.title')}</h2>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li class="tl-item" data-ap-reveal>
+          <span class="tl-dot tl-dot--now" aria-hidden="true"></span>
+          <p class="tl-when ap-num"><span>{t('tl.sen.when')}</span></p>
+          <div class="tl-card">
+            <p class="tl-kind"><span class="ap-badge ap-badge--neutral">{t('kind.work')}</span></p>
+            <h3 class="tl-title">Senior Associate IT Consultant</h3>
+            <p class="tl-org"><a href="https://www.answerconsulting.ch/" target="_blank" rel="noopener noreferrer">AnswerConsulting SA</a> · Mendrisio</p>
+            <p class="tl-text">{t('tl.sen.text')}</p>
+          </div>
+        </li>
+        <li class="tl-item" data-ap-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-when ap-num"><span>{t('tl.jun.when')}</span></p>
+          <div class="tl-card">
+            <p class="tl-kind"><span class="ap-badge ap-badge--neutral">{t('kind.work')}</span></p>
+            <h3 class="tl-title">Junior Associate IT Consultant</h3>
+            <p class="tl-org"><a href="https://www.answerconsulting.ch/" target="_blank" rel="noopener noreferrer">AnswerConsulting SA</a> · Mendrisio</p>
+            <p class="tl-text">{t('tl.jun.text')}</p>
+          </div>
+        </li>
+        <li class="tl-item" data-ap-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-when ap-num"><span>{t('tl.ra.when')}</span></p>
+          <div class="tl-card">
+            <p class="tl-kind"><span class="ap-badge ap-badge--neutral">{t('kind.work')}</span></p>
+            <h3 class="tl-title">Research Assistant</h3>
+            <p class="tl-org"><a href="https://www.usi.ch/en" target="_blank" rel="noopener noreferrer">Università della Svizzera italiana</a> · Lugano</p>
+            <p class="tl-text">{t('tl.ra.text')}</p>
+          </div>
+        </li>
+        <li class="tl-item" data-ap-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-when ap-num"><span>{t('tl.msc.when')}</span></p>
+          <div class="tl-card">
+            <p class="tl-kind"><span class="ap-badge ap-badge--neutral">{t('kind.edu')}</span></p>
+            <h3 class="tl-title">MSc in Software and Data Engineering</h3>
+            <p class="tl-org"><a href="https://www.usi.ch/en" target="_blank" rel="noopener noreferrer">Università della Svizzera italiana</a> · Lugano</p>
+            <p class="tl-text">{t('tl.msc.text')}</p>
+          </div>
+        </li>
+        <li class="tl-item" data-ap-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-when ap-num"><span>{t('tl.ubs.when')}</span></p>
+          <div class="tl-card">
+            <p class="tl-kind"><span class="ap-badge ap-badge--neutral">{t('kind.work')}</span></p>
+            <h3 class="tl-title">{t('tl.ubs.title')}</h3>
+            <p class="tl-org"><a href="https://www.ubs.com/ch/en.html" target="_blank" rel="noopener noreferrer">UBS</a> · Zurich</p>
+            <p class="tl-text">{t('tl.ubs.text')}</p>
+          </div>
+        </li>
+        <li class="tl-item" data-ap-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-when ap-num"><span>{t('tl.bsc.when')}</span></p>
+          <div class="tl-card">
+            <p class="tl-kind"><span class="ap-badge ap-badge--neutral">{t('kind.edu')}</span></p>
+            <h3 class="tl-title">BSc in Economics, Management and Computer Science</h3>
+            <p class="tl-org"><a href="https://www.unibocconi.it/en" target="_blank" rel="noopener noreferrer">Università Bocconi</a> · Milan</p>
+            <p class="tl-text">{t('tl.bsc.text')}</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section wrap" id="projects" aria-labelledby="projects-title">
+    <div class="section-head" data-ap-reveal>
+      <h2 class="ap-title" id="projects-title">{t('projects.title')}</h2>
+    </div>
+    <div class="projects">
+      <article class="project project--wide project--case" data-ap-reveal>
+        <div class="project-media project-media--logo"><img src="/assets/project-diprima-logo.png" alt="DiPriMa, Digital Price Management" width="1000" height="282" loading="lazy"></div>
+        <div class="project-body">
+          <p class="project-meta ap-num"><span>{t('p4.date')}</span></p>
+          <h3 class="project-title">DiPriMa</h3>
+          <p class="project-text">{t('p4.text')}</p>
+          <dl class="agents">
+            <div class="agent"><dt><b>PAM</b> <span>Price Automation Manager</span></dt><dd>{t('p4.pam')}</dd></div>
+            <div class="agent"><dt><b>MILO</b> <span>Market Intelligent Logistic Optimizer</span></dt><dd>{t('p4.milo')}</dd></div>
+            <div class="agent"><dt><b>FELIX</b> <span>Fuel Economics &amp; Local Index eXpert</span></dt><dd>{t('p4.felix')}</dd></div>
+          </dl>
+          <p class="project-stack">{t('p4.stack')}</p>
+          <ul class="project-tags"><li>{t('p4.t1')}</li><li>Procurement</li><li>trigger.dev</li><li>Next.js</li></ul>
+          <p class="project-links"><a href="https://www.diprima.io/" target="_blank" rel="noopener noreferrer"><span>{t('p4.site')}</span> diprima.io</a><a href="https://app.diprima.io/" target="_blank" rel="noopener noreferrer"><span>{t('p4.app')}</span> app.diprima.io</a></p>
+        </div>
+      </article>
+      <article class="project project--wide" data-ap-reveal>
+        <div class="project-media project-media--plate"><img src="/assets/project-investire-in-btp.webp" alt="" loading="lazy" width="3000" height="3000"></div>
+        <div class="project-body">
+          <p class="project-meta ap-num">2023 – 2025</p>
+          <h3 class="project-title">Investire in BTP</h3>
+          <p class="project-text">{t('p1.text')}</p>
+          <p class="project-stack">{t('p1.text2')}</p>
+          <ul class="project-tags"><li>{t('p1.t1')}</li><li>Next.js</li><li>Supabase</li><li>Python</li></ul>
+        </div>
+      </article>
+      <article class="project" data-ap-reveal>
+        <div class="project-media"><img src="/assets/project-querini.jpg" alt="" loading="lazy" width="600" height="687"></div>
+        <div class="project-body">
+          <p class="project-meta ap-num"><span>{t('p2.date')}</span></p>
+          <h3 class="project-title">Querini</h3>
+          <p class="project-text">{t('p2.text')}</p>
+          <ul class="project-tags"><li>{t('p2.t1')}</li><li>Pietro Querini</li><li>{t('p2.t3')}</li></ul>
+        </div>
+      </article>
+      <a class="project project--apis" href="https://github.com/Travaz/design-systems" target="_blank" rel="noopener noreferrer" data-ap-reveal>
+        <div class="project-media project-media--apis" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="96" height="96"><use href="#mark"/></svg>
+        </div>
+        <div class="project-body">
+          <p class="project-meta ap-num"><span>{t('p3.date')}</span></p>
+          <h3 class="project-title">Apis</h3>
+          <p class="project-text">{t('p3.text')}</p>
+          <ul class="project-tags"><li>Design system</li><li>{t('p3.t2')}</li><li>Tokens</li></ul>
+          <span class="project-link" aria-hidden="true"><span>{t('open.repo')}</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  {apps.length > 0 && (
+    <section class="section wrap" id="apps" aria-labelledby="apps-title">
+      <div class="section-head" data-ap-reveal>
+        <h2 class="ap-title" id="apps-title">{t('apps.title')}</h2>
+      </div>
+      <div class="projects">
+        {apps.map((app) => (
+          <a class="project project--app" href={`/apps/${app.id}/`} data-ap-reveal>
+            <div class="project-media project-media--icon"><img src={app.data.icon} alt="" width="96" height="96" loading="lazy" /></div>
+            <div class="project-body">
+              <p class="project-meta ap-num">{app.data.platforms.join(' · ')}</p>
+              <h3 class="project-title">{app.data.name}</h3>
+              <p class="project-text">{lang === 'it' && app.data.taglineIt ? app.data.taglineIt : app.data.tagline}</p>
+              <span class="project-link" aria-hidden="true"><span>{t('apps.open')}</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- HOW I WORK -->
+  <section class="section section--sunken" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head" data-ap-reveal>
+        <h2 class="ap-title" id="skills-title">{t('skills.title')}</h2>
+      </div>
+      <ol class="skills">
+        <li class="skill" data-ap-reveal>
+          <span class="skill-step ap-num" aria-hidden="true">1</span>
+          <h3 class="skill-title">{t('s1.title')}</h3>
+          <p class="skill-text">{t('s1.text')}</p>
+          <ul class="chips"><li>{t('s1.c1')}</li><li>{t('s1.c2')}</li><li>{t('s1.c3')}</li></ul>
+        </li>
+        <li class="skill" data-ap-reveal>
+          <span class="skill-step ap-num" aria-hidden="true">2</span>
+          <h3 class="skill-title">{t('s2.title')}</h3>
+          <p class="skill-text">{t('s2.text')}</p>
+          <ul class="chips"><li>Groovy</li><li>Module Suite</li><li>OpenText xECM</li><li>SQL</li><li>Python</li><li>trigger.dev</li></ul>
+        </li>
+        <li class="skill" data-ap-reveal>
+          <span class="skill-step ap-num" aria-hidden="true">3</span>
+          <h3 class="skill-title">{t('s3.title')}</h3>
+          <p class="skill-text">{t('s3.text')}</p>
+          <ul class="chips"><li>JavaScript</li><li>Next.js</li><li>Smart Pages</li><li>Design systems</li></ul>
+        </li>
+        <li class="skill" data-ap-reveal>
+          <span class="skill-step ap-num" aria-hidden="true">4</span>
+          <h3 class="skill-title">{t('s4.title')}</h3>
+          <p class="skill-text">{t('s4.text')}</p>
+          <ul class="chips"><li>{t('s4.c1')}</li><li>Docker</li><li>Vercel</li><li>{t('s4.c3')}</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- LIFE -->
+  <section class="section wrap life" aria-labelledby="life-title">
+    <div class="section-head" data-ap-reveal>
+      <h2 class="ap-title" id="life-title">{t('life.title')}</h2>
+    </div>
+    <ul class="seasons">
+      <li class="season" data-ap-reveal><p class="season-when">{t('life.1.when')}</p><p class="season-what">{t('life.1.what')}</p></li>
+      <li class="season" data-ap-reveal><p class="season-when">{t('life.2.when')}</p><p class="season-what">{t('life.2.what')}</p></li>
+      <li class="season" data-ap-reveal><p class="season-when">{t('life.3.when')}</p><p class="season-what">{t('life.3.what')}</p></li>
+      <li class="season" data-ap-reveal><p class="season-when">{t('life.4.when')}</p><p class="season-what">{t('life.4.what')}</p></li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-row">
+      <div data-ap-reveal>
+        <h2 class="ap-headline contact-title" id="contact-title">{t('contact.title')}</h2>
+      </div>
+      <div class="contact-actions" data-ap-reveal>
+        <div class="email">
+          <a href="mailto:dani@travaz.dev" class="email-link">dani@travaz.dev</a>
+          <button class="ap-btn ap-btn--secondary copy" type="button" id="copy" data-copied={t('copied')} data-selected={t('selected')}>{t('copy')}</button>
+        </div>
+        <div class="socials">
+          <a class="ap-btn ap-btn--secondary social" href="https://www.linkedin.com/in/danieltravaglia" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="ap-btn ap-btn--secondary social" href="https://github.com/Travaz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite" id="copy-status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cell"><polygon points="32,2 57.98,17 57.98,47 32,62 6.02,47 6.02,17"/></clipPath>
+    <g id="mark"><polygon points="32,2 57.98,17 57.98,47 32,62 6.02,47 6.02,17" fill="#F7BE16"/><g clip-path="url(#cell)" fill="#1A1612"><rect x="0" y="22" width="64" height="8"/><rect x="0" y="38" width="64" height="8"/></g></g>
+  </defs>
+</svg>

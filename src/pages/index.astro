@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import PersonSchema from '../components/PersonSchema.astro';
+import { useT } from '../i18n/ui';
+const t = useT('en');
+---
+<Base lang="en" alternate="/it/" nav title={t('meta.title')} description={t('meta.description')} ogImageAlt={t('meta.ogalt')}>
+  <Fragment slot="head">
+    <meta property="og:type" content="profile">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="profile:first_name" content="Daniel">
+    <meta property="profile:last_name" content="Travaglia">
+    <PersonSchema />
+  </Fragment>
+  <Home lang="en" />
+</Base>

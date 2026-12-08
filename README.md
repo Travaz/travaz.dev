@@ -1,116 +1,43 @@
-# Press Portfolio 🎨
+# travaz.dev
 
-Press Portfolio is a VitePress-based website for showcasing professional projects and personal achievements. It provides a customizable, modern interface for presenting work in a clean and elegant format.
+Daniel Travaglia's personal site, built with [Astro](https://astro.build) and the Apis design system, published on GitHub Pages at https://travaz.dev.
 
-🔗 **Live Demo**: [travaz.dev](https://travaz.dev)
-
-## Features ✨
-
-- ⚡ **VitePress Powered**: Leverages VitePress for fast static site generation.
-- 🖼 **Customizable Layout**: Easily adapt the layout to suit your personal branding or portfolio style.
-- 📝 **Markdown Support**: Write content using Markdown for easy management and updates.
-- 🔍 **SEO Optimized**: Built-in features for better search engine visibility.
-
-## Getting Started 🚀
-
-### Prerequisites ✅
-
-Make sure you have one of the following environments installed:
-
-- **Node.js** (version 14 or higher)
-  - [Install Node.js](https://nodejs.org/en/download/)
-- **Bun** (optional, for faster runtime)
-  - [Install Bun](https://bun.sh/docs/installation)
-
-### Installation 📦
-
-#### With Node.js
-
-1. Clone the repository:
-```bash
-   git clone https://github.com/Travaz/travaz.dev.pub.git
-   ```
-2. Navigate to the project directory:
-
-```bash
-cd travaz.dev.pub
-```
-3. Install the dependencies using Node.js:
+## Work on it
 
 ```bash
 npm install
+npm run dev        # http://localhost:4321
+npm run build      # builds into dist/
+npm run preview    # serves dist/ as it will be online
+npm run check:links
 ```
 
-#### With Bun
-If you're using Bun, the process is even faster:
+Node 24 (see `.nvmrc`).
 
-1. Clone the repository:
+## Publish
 
-```bash
-git clone https://github.com/Travaz/travaz.dev.pub.git
-```
+Push to `main`: the **Deploy** workflow builds the site, checks the internal links and publishes it to GitHub Pages. If anything fails, the site stays on the previous version. Pull requests run the **Check** workflow; the **External links** workflow checks outside links every Monday.
 
-2. Navigate to the project directory:
+The custom domain comes from `public/CNAME`. Pages must use "GitHub Actions" as its source (Settings → Pages).
 
-```bash
-cd travaz.dev.pub
-```
+## Where things are
 
+| What | Where |
+|---|---|
+| Shared head, header, footer | `src/layouts/Base.astro`, `src/components/` |
+| Homepage (English `/`, Italian `/it/`) | `src/components/Home.astro` |
+| Homepage text in both languages | `src/i18n/ui.ts` |
+| Privacy, 404 | `src/pages/` |
+| Published apps | `src/content/apps/<slug>.md` → `/apps/<slug>/`, `/privacy/`, `/support/` |
+| Apis files (generated, do not edit) | `public/styles/tokens.css`, `public/styles/apis.css`, `public/styles/fonts/`, `public/apis-motion.js`, `public/assets/apis-mark.svg` |
+| Site styles and script | `public/styles/site.css`, `public/site.js` |
+| Old addresses redirected | `redirects` in `astro.config.mjs` |
 
-3. Install dependencies using Bun:
+## Add an app
 
-```bash
-bun install
-```
+1. Copy `src/content/apps/example.md` to `src/content/apps/<slug>.md` and fill it in.
+2. Put the icon at `public/apps/<slug>/icon.png`.
+3. Set `draft: false` and push. The homepage shows an "Apps" section as soon as one app is published.
+4. In App Store Connect use `https://travaz.dev/apps/<slug>/privacy/` as the privacy policy URL and `https://travaz.dev/apps/<slug>/support/` as the support URL.
 
-## Running Locally 💻
-#### With Node.js
-To run the website locally using Node.js:
-
-```bash
-npm run dev
-```
-
-### With Bun
-To run the website locally with Bun:
-
-```bash
-bun run dev
-```
-
-
-## Building for Production 🏗️
-
-### With Node.js
-To build the site for production using Node.js:
-
-```bash
-npm run build
-```
-The static files will be generated in the `dist` folder.
-
-### With Bun
-To build the site for production using Bun:
-
-```bash
-bun run build
-```
-Your build will be in the `dist` directory.
-
-# Customization 🛠️
-Edit content in the docs folder using Markdown to easily add or modify pages.
-
-# Deployment 🚢
-You can deploy the website to any static hosting platform (such as Vercel or GitHub Pages) by pushing the dist folder after building:
-
-- Vercel: Deploy with a single click on the Vercel dashboard.
-- GitHub Pages: Use GitHub Actions to deploy automatically.
-
-# Contributing 🤝
-Contributions are welcome! Feel free to open issues or submit pull requests if you have new features, suggestions, or bug fixes.
-
-# License 📄
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-
-
+For universal links, add `public/.well-known/apple-app-site-association` (JSON, no extension) and check after the deploy that `https://travaz.dev/.well-known/apple-app-site-association` is served: the Pages artifact may leave out hidden folders.

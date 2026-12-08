@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps', ({ data }) => !data.draft);
+  return apps.map((app) => ({ params: { slug: app.id }, props: { app } }));
+}
+const { app } = Astro.props;
+const d = app.data;
+const fmt = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`Privacy · ${d.name}`} description={`What ${d.name} collects, and what it does not.`}>
+  <main class="wrap doc" id="main">
+    <h1 class="ap-headline">{d.name}: privacy policy</h1>
+    {d.privacy.collected.length === 0
+      ? <p class="doc-lead">{d.name} collects no personal data. Everything you enter stays on your device{d.platforms.some((p) => p !== 'Web') ? ' and in your own iCloud account, if you use iCloud' : ''}.</p>
+      : <p class="doc-lead">{d.name} collects only the data below, and only for the purpose written next to it.</p>}
+    {d.privacy.collected.length > 0 && (
+      <ul>{d.privacy.collected.map((c) => <li><strong>{c.data}</strong>: {c.purpose}</li>)}</ul>
+    )}
+    <h2>Third parties</h2>
+    {d.privacy.thirdParties.length === 0
+      ? <p>No data is shared with or sold to third parties. The app contains no advertising and no analytics.</p>
+      : <ul>{d.privacy.thirdParties.map((p) => <li>{p}</li>)}</ul>}
+    <h2>Contact</h2>
+    <p>Questions or requests about your data: <a href={`mailto:${d.supportEmail}`}>{d.supportEmail}</a>.</p>
+    <p class="doc-meta">Last updated {fmt(d.privacy.updated)}.</p>
+  </main>
+</Base>
