@@ -99,8 +99,8 @@ const en = {
   "theme": "Switch theme",
   "copied": "Email copied.",
   "selected": "Email selected: press Cmd+C to copy.",
-  "apps.title": "Apps I have published",
-  "apps.open": "Open the app page"
+  "link.appstore": "App Store",
+  "link.code": "Code"
 } as const;
 
 export type Key = keyof typeof en;
@@ -201,8 +201,8 @@ const it: Partial<Record<Key, string>> = {
   "brand.home": "Daniel Travaglia, torna alla homepage",
   "lang.switch": "Switch to English",
   "theme": "Cambia tema",
-  "apps.title": "App che ho pubblicato",
-  "apps.open": "Apri la pagina dell’app"
+  "link.appstore": "App Store",
+  "link.code": "Codice"
 };
 
 const dict: Record<Lang, Partial<Record<Key, string>>> = { en, it };

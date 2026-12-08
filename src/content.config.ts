@@ -2,34 +2,34 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One Markdown file per published app in src/content/apps/<slug>.md.
-// Each app gets /apps/<slug>/, /apps/<slug>/privacy and /apps/<slug>/support:
-// the last two are the URLs App Store Connect asks for.
-// Entries with draft: true (like example.md, the template) are never built.
-const apps = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/apps' }),
+// Future projects (apps, websites, tools): one Markdown file each in
+// src/content/projects/<slug>.md. They appear at the top of the homepage
+// "Projects" section, newest first, in both languages.
+// Entries with draft: true (like example.md, the template) are not shown.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
   schema: z.object({
     name: z.string(),
-    tagline: z.string(),
-    taglineIt: z.string().optional(),
-    platforms: z.array(z.enum(['iOS', 'iPadOS', 'macOS', 'watchOS', 'visionOS', 'Web'])).min(1),
-    released: z.coerce.date(),
-    /** Path under public/, e.g. /apps/gym-harness/icon.png (at least 192×192). */
-    icon: z.string(),
-    appStoreUrl: z.string().url().optional(),
-    /** Numeric App Store id: shows Safari's Smart App Banner on the app page. */
-    appStoreId: z.string().regex(/^\d+$/).optional(),
-    webUrl: z.string().url().optional(),
-    supportEmail: z.string().email().default('dani@travaz.dev'),
-    privacy: z.object({
-      updated: z.coerce.date(),
-      /** What the app collects and why. Empty list: it collects nothing. */
-      collected: z.array(z.object({ data: z.string(), purpose: z.string() })).default([]),
-      thirdParties: z.array(z.string()).default([]),
-    }),
-    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** Used only to sort the projects, newest first. */
+    date: z.coerce.date(),
+    /** What the card shows as the period, e.g. "2027" or "Jan 2027 – present". */
+    when: z.string(),
+    whenIt: z.string().optional(),
+    platforms: z.array(z.enum(['iOS', 'iPadOS', 'macOS', 'watchOS', 'visionOS', 'Web'])).default([]),
+    text: z.string(),
+    textIt: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    /** An app icon under public/, shown centred (at least 192×192). */
+    icon: z.string().optional(),
+    /** Or a picture under public/ that fills the card. */
+    image: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: z.string().default('') }).optional(),
+    links: z.object({
+      appStore: z.string().url().optional(),
+      web: z.string().url().optional(),
+      repo: z.string().url().optional(),
+    }).default({}),
     draft: z.boolean().default(false),
   }),
 });
 
-export const collections = { apps };
+export const collections = { projects };

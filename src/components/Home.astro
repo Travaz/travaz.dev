@@ -6,7 +6,9 @@ import { useT, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const apps = (await getCollection('apps', ({ data }) => !data.draft)).sort((a, b) => b.data.released.valueOf() - a.data.released.valueOf());
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const it = lang === 'it';
+const linkText = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <main id="main">
 
@@ -138,6 +140,28 @@ const apps = (await getCollection('apps', ({ data }) => !data.draft)).sort((a, b
       <h2 class="ap-title" id="projects-title">{t('projects.title')}</h2>
     </div>
     <div class="projects">
+      {projects.map((p) => (
+        <article class="project project--wide" data-ap-reveal>
+          {p.data.icon ? (
+            <div class="project-media project-media--icon"><img src={p.data.icon} alt="" width="96" height="96" loading="lazy" /></div>
+          ) : p.data.image && (
+            <div class="project-media"><img src={p.data.image.src} alt={p.data.image.alt} width={p.data.image.width} height={p.data.image.height} loading="lazy" /></div>
+          )}
+          <div class="project-body">
+            <p class="project-meta ap-num">{[it && p.data.whenIt ? p.data.whenIt : p.data.when, ...p.data.platforms].join(' · ')}</p>
+            <h3 class="project-title">{p.data.name}</h3>
+            <p class="project-text">{it && p.data.textIt ? p.data.textIt : p.data.text}</p>
+            {p.data.tags.length > 0 && <ul class="project-tags">{p.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+            {(p.data.links.appStore || p.data.links.web || p.data.links.repo) && (
+              <p class="project-links">
+                {p.data.links.appStore && <a href={p.data.links.appStore} target="_blank" rel="noopener noreferrer"><span>{t('link.appstore')}</span> {p.data.name}</a>}
+                {p.data.links.web && <a href={p.data.links.web} target="_blank" rel="noopener noreferrer"><span>{t('p4.site')}</span> {linkText(p.data.links.web)}</a>}
+                {p.data.links.repo && <a href={p.data.links.repo} target="_blank" rel="noopener noreferrer"><span>{t('link.code')}</span> {linkText(p.data.links.repo)}</a>}
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
       <article class="project project--wide project--case" data-ap-reveal>
         <div class="project-media project-media--logo"><img src="/assets/project-diprima-logo.png" alt="DiPriMa, Digital Price Management" width="1000" height="282" loading="lazy"></div>
         <div class="project-body">
@@ -187,27 +211,6 @@ const apps = (await getCollection('apps', ({ data }) => !data.draft)).sort((a, b
       </a>
     </div>
   </section>
-
-  {apps.length > 0 && (
-    <section class="section wrap" id="apps" aria-labelledby="apps-title">
-      <div class="section-head" data-ap-reveal>
-        <h2 class="ap-title" id="apps-title">{t('apps.title')}</h2>
-      </div>
-      <div class="projects">
-        {apps.map((app) => (
-          <a class="project project--app" href={`/apps/${app.id}/`} data-ap-reveal>
-            <div class="project-media project-media--icon"><img src={app.data.icon} alt="" width="96" height="96" loading="lazy" /></div>
-            <div class="project-body">
-              <p class="project-meta ap-num">{app.data.platforms.join(' · ')}</p>
-              <h3 class="project-title">{app.data.name}</h3>
-              <p class="project-text">{lang === 'it' && app.data.taglineIt ? app.data.taglineIt : app.data.tagline}</p>
-              <span class="project-link" aria-hidden="true"><span>{t('apps.open')}</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
 
   <!-- HOW I WORK -->
   <section class="section section--sunken" id="skills" aria-labelledby="skills-title">
